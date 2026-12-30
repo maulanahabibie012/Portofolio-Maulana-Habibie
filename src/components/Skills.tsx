@@ -1,5 +1,8 @@
+"use client";
+
 import { Code2, Cpu, ShieldCheck } from "lucide-react";
-import { SKILL_GROUPS, type SkillGroup } from "@/data/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent, type SkillGroup } from "@/data/profile";
 
 const iconMap: Record<SkillGroup["accent"], typeof ShieldCheck> = {
   cyan: ShieldCheck,
@@ -29,24 +32,26 @@ const styleMap: Record<
 };
 
 export default function Skills() {
+  const { lang } = useLanguage();
+  const { skillGroups, ui } = getSiteContent(lang);
+
   return (
     <section id="skills" className="py-20 sm:py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="max-w-3xl mb-14 space-y-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Technical Stack
+            {ui.skills.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Tools &amp; Engineering Capabilities.
+            {ui.skills.title}
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Core automation frameworks, scripting languages, enterprise testing practices, and
-            data/UX tools applied in production delivery.
+            {ui.skills.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {SKILL_GROUPS.map((group) => {
+          {skillGroups.map((group) => {
             const Icon = iconMap[group.accent];
             const styles = styleMap[group.accent];
 

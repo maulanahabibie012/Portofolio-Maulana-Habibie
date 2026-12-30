@@ -1,25 +1,30 @@
+"use client";
+
 import { Briefcase, Calendar, MapPin } from "lucide-react";
-import { EXPERIENCES, FREELANCE_AND_INTERNSHIPS } from "@/data/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent } from "@/data/profile";
 
 export default function Experience() {
+  const { lang } = useLanguage();
+  const { experiences, freelanceAndInternships, ui } = getSiteContent(lang);
+
   return (
     <section id="experience" className="py-20 sm:py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="max-w-3xl mb-14 space-y-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Career Timeline
+            {ui.experience.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Work Experience.
+            {ui.experience.title}
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            5+ years spanning core enterprise telecom systems, high-traffic consumer platforms,
-            EdTech, and academic portals — fully synchronized with my CV and LinkedIn.
+            {ui.experience.subtitle}
           </p>
         </div>
 
         <div className="space-y-6">
-          {EXPERIENCES.map((exp, idx) => (
+          {experiences.map((exp, idx) => (
             <div
               key={exp.company}
               className={`rounded-2xl bg-surface border p-6 sm:p-8 transition-colors ${
@@ -95,12 +100,12 @@ export default function Experience() {
           <div className="rounded-2xl bg-surface/60 border border-border p-6 sm:p-7 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-display text-base sm:text-lg font-bold text-foreground">
-                Selected Freelance &amp; Internship Experience
+                {ui.experience.freelanceTitle}
               </h3>
               <span className="font-mono text-xs text-subtle-foreground">2018 – 2025</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {FREELANCE_AND_INTERNSHIPS.map((item) => (
+              {freelanceAndInternships.map((item) => (
                 <div
                   key={item.role}
                   className="rounded-xl bg-background/70 border border-border p-4 space-y-1.5"

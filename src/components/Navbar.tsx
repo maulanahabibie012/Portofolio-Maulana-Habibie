@@ -3,20 +3,25 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import LanguageToggle from "@/components/LanguageToggle";
 import { useTheme } from "@/components/ThemeProvider";
-
-const navLinks = [
-  { href: "#case-studies", label: "Case Studies" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Tech Stack" },
-  { href: "#credentials", label: "Credentials" },
-  { href: "#contact", label: "Contact" },
-];
+import { getSiteContent } from "@/data/profile";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const { lang } = useLanguage();
+  const { profile, ui } = getSiteContent(lang);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    { href: "#case-studies", label: ui.nav.caseStudies },
+    { href: "#experience", label: ui.nav.experience },
+    { href: "#skills", label: ui.nav.techStack },
+    { href: "#credentials", label: ui.nav.credentials },
+    { href: "#contact", label: ui.nav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -37,17 +42,17 @@ export default function Navbar() {
         <Link
           href="/#hero"
           className="flex items-center gap-2.5 group focus-visible:rounded-md"
-          aria-label="Maulana Habibie — Home"
+          aria-label={`${profile.name} — Home`}
         >
           <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-primary/12 text-primary border border-primary/30 group-hover:bg-primary/20 transition-colors">
-            MH
+            {profile.initials}
           </span>
           <span className="font-display font-bold text-sm sm:text-base tracking-tight text-foreground">
-            Maulana Habibie
+            {profile.name}
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -59,13 +64,15 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5">
+          <LanguageToggle />
+
           <button
             type="button"
             onClick={toggleTheme}
             className="w-9 h-9 rounded-lg border border-border bg-surface hover:border-primary/50 text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={theme === "dark" ? ui.nav.switchToLight : ui.nav.switchToDark}
+            title={theme === "dark" ? ui.nav.switchToLight : ui.nav.switchToDark}
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -75,16 +82,18 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-[#0B1120] hover:opacity-90 transition-opacity shadow-sm"
           >
             <FileText className="w-4 h-4" />
-            <span>View CV</span>
+            <span>{ui.nav.viewCv}</span>
           </Link>
         </div>
 
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
+          <LanguageToggle compact />
+
           <button
             type="button"
             onClick={toggleTheme}
             className="w-9 h-9 rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground flex items-center justify-center"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={theme === "dark" ? ui.nav.switchToLight : ui.nav.switchToDark}
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -93,7 +102,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="w-9 h-9 rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground flex items-center justify-center"
-            aria-label="Toggle navigation menu"
+            aria-label={ui.nav.toggleMenu}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -102,7 +111,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen ? (
-        <div className="md:hidden glass-panel border-b border-border px-5 py-5 space-y-4">
+        <div className="lg:hidden glass-panel border-b border-border px-5 py-5 space-y-4">
           <div className="flex flex-col gap-3">
             {navLinks.map((item) => (
               <a
@@ -122,7 +131,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-[#0B1120]"
             >
               <FileText className="w-4 h-4" />
-              <span>View Print-Ready CV</span>
+              <span>{ui.nav.viewPrintCv}</span>
             </Link>
           </div>
         </div>

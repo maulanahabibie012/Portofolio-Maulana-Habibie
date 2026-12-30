@@ -1,15 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileText, MapPin, Terminal } from "lucide-react";
-import { PROFILE } from "@/data/profile";
-
-const telemetryRows = [
-  { label: "UI Automation Suite", value: "39 YAML Scenarios · 44 Steps", status: "PASS" },
-  { label: "3-Way Data Validator", value: "Python + Local Web UI (~2.8K LOC)", status: "ACTIVE" },
-  { label: "Core API Audit", value: "45 / 45 Requests Verified", status: "100%" },
-  { label: "Production Sanity", value: "3 Release Waves · 0 Escapes", status: "CLEAN" },
-];
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent } from "@/data/profile";
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const { profile, ui } = getSiteContent(lang);
+
   return (
     <section
       id="hero"
@@ -31,28 +30,32 @@ export default function Hero() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-mono font-medium text-muted-foreground">
               <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
-              <span>{PROFILE.availability}</span>
+              <span>{profile.availability}</span>
             </div>
 
             <div className="space-y-3">
               <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-primary font-semibold">
-                {PROFILE.subHeadline}
+                {profile.subHeadline}
               </p>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08] text-foreground">
-                Engineering <span className="gradient-text">Confidence</span>{" "}
-                Into Mission-Critical Releases.
+                {ui.hero.headingBefore}{" "}
+                <span className="gradient-text">{ui.hero.headingAccent}</span>{" "}
+                {ui.hero.headingAfter}
               </h1>
             </div>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              I&apos;m <strong className="text-foreground font-semibold">{PROFILE.name}</strong> — a{" "}
-              <strong className="text-foreground font-semibold">{PROFILE.headline}</strong> with{" "}
-              <strong className="text-foreground font-semibold">5+ years</strong>{" "}
-              safeguarding Indonesia&apos;s two largest telecom ecosystems (
-              <strong className="text-foreground font-semibold">XLSMART</strong> &amp;{" "}
-              <strong className="text-foreground font-semibold">Telkomsel</strong>). I scale UI &amp;
-              REST API automation, validate core platform migrations, and build custom Python +
-              AI-assisted QA tooling.
+              {ui.hero.introIm}{" "}
+              <strong className="text-foreground font-semibold">{profile.name}</strong>{" "}
+              {ui.hero.introConnector}{" "}
+              <strong className="text-foreground font-semibold">{profile.headline}</strong>{" "}
+              {ui.hero.introWith}{" "}
+              <strong className="text-foreground font-semibold">{ui.hero.introYears}</strong>{" "}
+              {ui.hero.introSafeguarding}
+              <strong className="text-foreground font-semibold">XLSMART</strong>{" "}
+              {ui.hero.introAnd}{" "}
+              <strong className="text-foreground font-semibold">Telkomsel</strong>
+              {ui.hero.introClosing}
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -60,7 +63,7 @@ export default function Hero() {
                 href="#case-studies"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-primary text-[#0B1120] hover:opacity-90 transition-opacity shadow-sm"
               >
-                <span>Explore Case Studies</span>
+                <span>{ui.hero.ctaCaseStudies}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -69,21 +72,21 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-surface text-foreground border border-border-strong hover:border-primary/60 transition-colors"
               >
                 <FileText className="w-4 h-4 text-primary" />
-                <span>Print-Ready CV</span>
+                <span>{ui.hero.ctaPrintCv}</span>
               </Link>
 
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
               >
-                <span>Get in Touch</span>
+                <span>{ui.hero.ctaContact}</span>
               </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-subtle-foreground font-mono">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-primary" />
-                {PROFILE.shortLocation} (Hybrid / Remote)
+                {profile.workModeLabel}
               </span>
               <span>·</span>
               <span>Katalon · Groovy · Postman · Python · SQL</span>
@@ -100,12 +103,12 @@ export default function Hero() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald/15 text-emerald">
                   <CheckCircle2 className="w-3 h-3" />
-                  ALL GATES GREEN
+                  {ui.hero.gateStatus}
                 </span>
               </div>
 
               <div className="p-5 space-y-3.5">
-                {telemetryRows.map((row) => (
+                {ui.hero.telemetryRows.map((row) => (
                   <div
                     key={row.label}
                     className="rounded-xl bg-background/80 border border-border px-4 py-3 flex items-center justify-between gap-3"
@@ -124,7 +127,7 @@ export default function Hero() {
               </div>
 
               <div className="px-5 py-3.5 border-t border-border bg-surface-elevated/40 flex items-center justify-between text-xs font-mono text-subtle-foreground">
-                <span>Dual-Telco Enterprise QA</span>
+                <span>{ui.hero.gateFooterLeft}</span>
                 <span className="text-primary">XLSMART · Telkomsel</span>
               </div>
             </div>
@@ -133,7 +136,7 @@ export default function Hero() {
 
         {/* Verified Metrics Bar */}
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {PROFILE.heroMetrics.map((metric) => (
+          {profile.heroMetrics.map((metric) => (
             <div
               key={metric.label}
               className="rounded-2xl bg-surface border border-border p-5 sm:p-6 hover:border-border-strong transition-colors"

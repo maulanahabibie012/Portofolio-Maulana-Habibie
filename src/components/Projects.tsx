@@ -12,9 +12,12 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { CASE_STUDIES, SECONDARY_FOUNDATIONS, type CaseStudy } from "@/data/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent, type CaseStudy } from "@/data/profile";
 
 export default function Projects() {
+  const { lang } = useLanguage();
+  const { caseStudies, secondaryFoundations, ui } = getSiteContent(lang);
   const [lightbox, setLightbox] = useState<NonNullable<CaseStudy["diagram"]> | null>(null);
 
   return (
@@ -23,20 +26,19 @@ export default function Projects() {
         {/* Section Header */}
         <div className="max-w-3xl mb-14 space-y-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Featured Engineering Case Studies
+            {ui.projects.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Built for Scale, Audited for Zero Defects.
+            {ui.projects.title}
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            NDA-safe technical breakdowns of custom QA tooling, deterministic-plus-LLM triage
-            pipelines, and enterprise UI automation frameworks shipped in production environments.
+            {ui.projects.subtitle}
           </p>
         </div>
 
         {/* 3 Flagship Case Studies */}
         <div className="space-y-10">
-          {CASE_STUDIES.map((cs, index) => (
+          {caseStudies.map((cs, index) => (
             <article
               key={cs.id}
               className="rounded-3xl bg-surface border border-border overflow-hidden shadow-lg"
@@ -45,7 +47,7 @@ export default function Projects() {
               <div className="px-6 sm:px-8 py-5 border-b border-border bg-surface-elevated/50 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-primary/12 text-primary border border-primary/25">
-                    CASE 0{index + 1}
+                    {ui.projects.casePrefix} 0{index + 1}
                   </span>
                   <span className="font-mono text-xs text-muted-foreground">{cs.tag}</span>
                 </div>
@@ -67,7 +69,7 @@ export default function Projects() {
                   {/* Challenge */}
                   <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-1.5">
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amber">
-                      01 · Challenge
+                      {ui.projects.challengeLabel}
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">{cs.challenge}</p>
                   </div>
@@ -77,7 +79,7 @@ export default function Projects() {
                     <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-2.5">
                       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-primary flex items-center gap-1.5">
                         <Workflow className="w-3.5 h-3.5" />
-                        <span>02 · Architecture</span>
+                        <span>{ui.projects.architectureLabel}</span>
                       </p>
                       <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {cs.architecture.map((item, i) => (
@@ -92,7 +94,7 @@ export default function Projects() {
                     <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-2.5">
                       <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-violet flex items-center gap-1.5">
                         <Cpu className="w-3.5 h-3.5" />
-                        <span>03 · Execution</span>
+                        <span>{ui.projects.executionLabel}</span>
                       </p>
                       <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                         {cs.execution.map((item, i) => (
@@ -109,7 +111,7 @@ export default function Projects() {
                   <div className="rounded-2xl bg-emerald/8 border border-emerald/25 p-5 space-y-2.5">
                     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-emerald flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>04 · Measurable Impact</span>
+                      <span>{ui.projects.impactLabel}</span>
                     </p>
                     <ul className="space-y-2 text-xs sm:text-sm text-foreground leading-relaxed">
                       {cs.impact.map((item, i) => (
@@ -155,7 +157,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setLightbox(cs.diagram ?? null)}
                       className="group relative block w-full rounded-2xl overflow-hidden border border-border-strong bg-[#0B1120] text-left focus-visible:ring-2 focus-visible:ring-primary cursor-zoom-in"
-                      aria-label={`Zoom architecture diagram: ${cs.title}`}
+                      aria-label={`${ui.projects.inspectDiagram}: ${cs.title}`}
                     >
                       <Image
                         src={cs.diagram.src}
@@ -168,7 +170,7 @@ export default function Projects() {
                       />
                       <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-slate-700 text-[11px] font-mono text-slate-200 backdrop-blur-sm">
                         <Maximize2 className="w-3 h-3 text-sky-400" />
-                        <span>Inspect Diagram</span>
+                        <span>{ui.projects.inspectDiagram}</span>
                       </span>
                     </button>
                     <p className="text-xs text-subtle-foreground leading-relaxed px-1">
@@ -185,15 +187,15 @@ export default function Projects() {
         <div className="mt-14 space-y-6">
           <div className="flex items-center justify-between gap-4">
             <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-              Additional QA &amp; Engineering Highlights
+              {ui.projects.additionalTitle}
             </h3>
             <span className="font-mono text-xs text-subtle-foreground hidden sm:inline">
-              NDA-Safe Summaries
+              {ui.projects.additionalBadge}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {SECONDARY_FOUNDATIONS.map((item) => (
+            {secondaryFoundations.map((item) => (
               <div
                 key={item.title}
                 className="rounded-2xl bg-surface border border-border p-6 flex flex-col justify-between gap-5 hover:border-border-strong transition-colors"
@@ -226,7 +228,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
                     >
-                      <span>View GitHub Profile</span>
+                      <span>{ui.projects.viewGithub}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ) : null}
@@ -256,7 +258,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setLightbox(null)}
                 className="p-1.5 rounded-lg bg-slate-800 text-slate-200 hover:text-white shrink-0 cursor-pointer"
-                aria-label="Close diagram preview"
+                aria-label={ui.projects.closePreview}
               >
                 <X className="w-4 h-4" />
               </button>

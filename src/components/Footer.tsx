@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUp, FileText, Mail } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent } from "@/data/profile";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -38,14 +41,17 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const { profile, ui } = getSiteContent(lang);
+
   return (
     <footer className="border-t border-border bg-surface/50 py-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="text-center sm:text-left">
-            <p className="font-display font-bold text-foreground">{PROFILE.name}</p>
+            <p className="font-display font-bold text-foreground">{profile.name}</p>
             <p className="text-xs text-subtle-foreground mt-1">
-              {PROFILE.headline} · {PROFILE.shortLocation}
+              {profile.headline} · {profile.shortLocation}
             </p>
           </div>
 
@@ -58,7 +64,7 @@ export default function Footer() {
               <span>/cv</span>
             </Link>
             <a
-              href={PROFILE.linkedin}
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-lg bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors"
@@ -67,7 +73,7 @@ export default function Footer() {
               <LinkedinIcon className="w-4 h-4" />
             </a>
             <a
-              href={PROFILE.github}
+              href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-lg bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors"
@@ -76,7 +82,7 @@ export default function Footer() {
               <GithubIcon className="w-4 h-4" />
             </a>
             <a
-              href={`mailto:${PROFILE.email}`}
+              href={`mailto:${profile.email}`}
               className="w-9 h-9 rounded-lg bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors"
               aria-label="Email"
             >
@@ -85,7 +91,7 @@ export default function Footer() {
             <a
               href="#hero"
               className="w-9 h-9 rounded-lg bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-primary flex items-center justify-center transition-colors"
-              aria-label="Back to top"
+              aria-label={ui.footer.backToTop}
             >
               <ArrowUp className="w-4 h-4" />
             </a>
@@ -93,7 +99,9 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-border mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle-foreground">
-          <p>&copy; {new Date().getFullYear()} {PROFILE.name}. All case studies sanitized for NDA compliance.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {profile.name}. {ui.footer.copyrightSuffix}
+          </p>
           <p className="font-mono">Next.js · TypeScript · Tailwind CSS</p>
         </div>
       </div>

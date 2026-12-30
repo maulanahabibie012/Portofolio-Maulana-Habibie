@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
@@ -52,16 +53,25 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
+const clientInitScript = `
 (function() {
   try {
-    var saved = localStorage.getItem('mh-portfolio-theme');
-    if (saved === 'light') {
+    var savedTheme = localStorage.getItem('mh-portfolio-theme');
+    if (savedTheme === 'light') {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
     } else {
       document.documentElement.classList.add('dark');
       document.documentElement.classList.remove('light');
+    }
+    var params = new URLSearchParams(window.location.search);
+    var urlLang = params.get('lang');
+    var savedLang = localStorage.getItem('mh-portfolio-lang');
+    var activeLang = (urlLang === 'id' || urlLang === 'en') ? urlLang : (savedLang === 'id' ? 'id' : 'en');
+    document.documentElement.dataset.lang = activeLang;
+    document.documentElement.lang = activeLang;
+    if (urlLang === 'id' || urlLang === 'en') {
+      localStorage.setItem('mh-portfolio-lang', urlLang);
     }
   } catch (e) {}
 })();
@@ -75,14 +85,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-lang="en"
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: clientInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

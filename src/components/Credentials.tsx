@@ -1,20 +1,25 @@
+"use client";
+
 import { Award, BadgeCheck, GraduationCap, Sparkles } from "lucide-react";
-import { CERTIFICATIONS, EDUCATION, TESTGORILLA_SCORES } from "@/data/profile";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getSiteContent } from "@/data/profile";
 
 export default function Credentials() {
+  const { lang } = useLanguage();
+  const { certifications, education, testGorillaScores, ui } = getSiteContent(lang);
+
   return (
     <section id="credentials" className="py-20 sm:py-24 border-t border-border">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="max-w-3xl mb-14 space-y-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Education &amp; Verified Credentials
+            {ui.credentials.eyebrow}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Certifications, Assessments &amp; Degree.
+            {ui.credentials.title}
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Continuous upskilling across AI API integration, QA test automation, and independently
-            benchmarked analytical assessments.
+            {ui.credentials.subtitle}
           </p>
         </div>
 
@@ -26,21 +31,21 @@ export default function Credentials() {
               <div className="flex items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-primary">
                   <GraduationCap className="w-4 h-4" />
-                  <span>Education</span>
+                  <span>{ui.credentials.educationBadge}</span>
                 </div>
-                <span className="font-mono text-xs text-subtle-foreground">{EDUCATION.period}</span>
+                <span className="font-mono text-xs text-subtle-foreground">{education.period}</span>
               </div>
 
               <div>
                 <h3 className="font-display text-xl font-extrabold text-foreground">
-                  {EDUCATION.school}
+                  {education.school}
                 </h3>
-                <p className="text-sm font-semibold text-primary mt-1">{EDUCATION.degree}</p>
-                <p className="font-mono text-xs text-emerald mt-1">{EDUCATION.gpa}</p>
+                <p className="text-sm font-semibold text-primary mt-1">{education.degree}</p>
+                <p className="font-mono text-xs text-emerald mt-1">{education.gpa}</p>
               </div>
 
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                {EDUCATION.details}
+                {education.details}
               </p>
             </div>
 
@@ -49,18 +54,20 @@ export default function Credentials() {
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
                   <BadgeCheck className="w-4 h-4" />
-                  <span>TestGorilla Verified</span>
+                  <span>{ui.credentials.testGorillaBadge}</span>
                 </div>
-                <span className="font-mono text-xs text-subtle-foreground">Jul 2026</span>
+                <span className="font-mono text-xs text-subtle-foreground">
+                  {ui.credentials.testGorillaDate}
+                </span>
               </div>
 
               <div className="space-y-4">
-                {TESTGORILLA_SCORES.map((item) => (
+                {testGorillaScores.map((item) => (
                   <div key={item.name} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs sm:text-sm">
                       <span className="font-semibold text-foreground">{item.name}</span>
                       <span className="font-mono font-bold text-emerald">
-                        {item.percentile}th percentile
+                        {item.percentileLabel}
                       </span>
                     </div>
                     <div className="h-2 rounded-full bg-background border border-border overflow-hidden">
@@ -77,7 +84,7 @@ export default function Credentials() {
 
           {/* Right Column: Certifications */}
           <div className="lg:col-span-7 space-y-4">
-            {CERTIFICATIONS.map((cert) => (
+            {certifications.map((cert) => (
               <div
                 key={cert.title}
                 className={`rounded-2xl bg-surface border p-6 space-y-2.5 transition-colors ${
