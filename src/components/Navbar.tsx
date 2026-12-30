@@ -1,145 +1,132 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "@/components/ThemeProvider";
 
 const navLinks = [
-    { id: "hero", label: "Beranda" },
-    { id: "about", label: "Tentang" },
-    { id: "skills", label: "Keahlian" },
-    { id: "experience", label: "Pengalaman" },
-    { id: "projects", label: "Proyek" },
-    { id: "contact", label: "Kontak" },
+  { href: "#case-studies", label: "Case Studies" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Tech Stack" },
+  { href: "#credentials", label: "Credentials" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState("hero");
+  const { theme, toggleTheme } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-            const sections = navLinks.map((link) => document.getElementById(link.id));
-            const scrollPosition = window.scrollY + 200;
-
-            for (let i = sections.length - 1; i >= 0; i--) {
-                const section = sections[i];
-                if (section && section.offsetTop <= scrollPosition) {
-                    setActiveSection(navLinks[i].id);
-                    break;
-                }
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    const scrollToSection = (id: string) => {
-        setIsOpen(false);
-        const element = document.getElementById(id);
-        if (element) {
-            const offset = 80;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - offset;
-            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-        }
-    };
-
-    return (
-        <nav
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? "glass py-4 shadow-lg" : "bg-transparent py-6"
-                }`}
+  return (
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
+        scrolled
+          ? "glass-panel border-b border-border/90 py-3.5 shadow-sm"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 flex items-center justify-between gap-4">
+        <Link
+          href="/#hero"
+          className="flex items-center gap-2.5 group focus-visible:rounded-md"
+          aria-label="Maulana Habibie — Home"
         >
-            <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-                {/* Logo */}
-                <button
-                    onClick={() => scrollToSection("hero")}
-                    className="flex items-center gap-1 font-mono text-xl font-bold tracking-wider group"
-                    aria-label="Ke Beranda"
-                >
-                    <span className="text-primary transition-transform group-hover:-translate-x-1 inline-block">
-                        {"<"}
-                    </span>
-                    <span className="text-foreground">MH</span>
-                    <span className="text-primary transition-transform group-hover:translate-x-1 inline-block">
-                        {"/>"}
-                    </span>
-                </button>
+          <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-primary/12 text-primary border border-primary/30 group-hover:bg-primary/20 transition-colors">
+            MH
+          </span>
+          <span className="font-display font-bold text-sm sm:text-base tracking-tight text-foreground">
+            Maulana Habibie
+          </span>
+        </Link>
 
-                {/* Desktop Menu */}
-                <ul className="hidden md:flex items-center gap-8">
-                    {navLinks.map((link) => (
-                        <li key={link.id}>
-                            <button
-                                onClick={() => scrollToSection(link.id)}
-                                className={`relative py-1 text-sm font-medium transition-colors hover:text-primary ${activeSection === link.id ? "text-primary" : "text-muted-foreground"
-                                    }`}
-                            >
-                                {link.label}
-                                {activeSection === link.id && (
-                                    <span className="absolute -bottom-1 left-0 w-full h-[2px] bg-primary rounded-full" />
-                                )}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-
-                {/* CTA */}
-                <div className="hidden md:flex items-center gap-4">
-                    <a
-                        href="/CV_Maulana_Habibie.pdf"
-                        download
-                        className="flex items-center gap-2 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-background px-4 py-2 rounded-lg text-sm font-semibold shadow-md shadow-primary/20 transition-all hover:scale-105"
-                    >
-                        <Download className="w-4 h-4" />
-                        <span>Unduh CV</span>
-                    </a>
-                </div>
-
-                {/* Mobile menu button */}
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                    aria-label="Toggle Menu"
-                    aria-expanded={isOpen}
-                >
-                    {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                </button>
-            </div>
-
-            {/* Mobile Menu */}
-            {isOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full glass border-b border-border shadow-xl animate-fade-in-down">
-                    <ul className="flex flex-col py-6 px-6 gap-4">
-                        {navLinks.map((link) => (
-                            <li key={link.id}>
-                                <button
-                                    onClick={() => scrollToSection(link.id)}
-                                    className={`block w-full text-left py-2 text-base font-medium transition-colors hover:text-primary ${activeSection === link.id ? "text-primary" : "text-muted-foreground"
-                                        }`}
-                                >
-                                    {link.label}
-                                </button>
-                            </li>
-                        ))}
-                        <li className="pt-4 border-t border-border">
-                            <a
-                                href="/CV_Maulana_Habibie.pdf"
-                                download
-                                onClick={() => setIsOpen(false)}
-                                className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-primary to-secondary text-background py-3 rounded-lg text-sm font-semibold"
-                            >
-                                <Download className="w-4 h-4" />
-                                <span>Unduh CV</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            )}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
-    );
+
+        <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-9 h-9 rounded-lg border border-border bg-surface hover:border-primary/50 text-muted-foreground hover:text-foreground flex items-center justify-center transition-colors cursor-pointer"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <Link
+            href="/cv"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-[#0B1120] hover:opacity-90 transition-opacity shadow-sm"
+          >
+            <FileText className="w-4 h-4" />
+            <span>View CV</span>
+          </Link>
+        </div>
+
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-9 h-9 rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground flex items-center justify-center"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            className="w-9 h-9 rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground flex items-center justify-center"
+            aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? (
+        <div className="md:hidden glass-panel border-b border-border px-5 py-5 space-y-4">
+          <div className="flex flex-col gap-3">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground py-1"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <div className="pt-3 border-t border-border">
+            <Link
+              href="/cv"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-sm font-semibold bg-primary text-[#0B1120]"
+            >
+              <FileText className="w-4 h-4" />
+              <span>View Print-Ready CV</span>
+            </Link>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
 }

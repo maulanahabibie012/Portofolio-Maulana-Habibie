@@ -1,40 +1,71 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Maulana Habibie | UI/UX Designer & QA Engineer",
+  metadataBase: new URL("https://portofolio-maulana-habibie.vercel.app"),
+  title: "Maulana Habibie | QA Automation & API Test Engineer",
   description:
-    "Portofolio profesional Maulana Habibie - UI/UX Designer & Quality Assurance Automation Engineer dengan 3+ tahun pengalaman dalam pengujian perangkat lunak dan desain antarmuka.",
+    "Quality Assurance & Test Automation Engineer with 5+ years across Indonesia's leading telecom ecosystems (XLSMART & Telkomsel) — Katalon Studio, Groovy, Postman, Python QA Tooling & AI-Assisted Workflows.",
   keywords: [
-    "QA Engineer",
-    "UI/UX Designer",
-    "Portfolio",
-    "Maulana Habibie",
-    "Quality Assurance",
+    "QA Automation Engineer",
+    "SDET",
+    "API Test Engineer",
     "Katalon Studio",
+    "Groovy",
+    "Python QA Tooling",
     "Postman",
-    "Figma",
+    "Microservices QA",
+    "Maulana Habibie",
   ],
   authors: [{ name: "Maulana Habibie" }],
   openGraph: {
-    title: "Maulana Habibie | UI/UX Designer & QA Engineer",
+    title: "Maulana Habibie | QA Automation & API Test Engineer",
     description:
-      "Portofolio profesional UI/UX Designer & Quality Assurance Automation Engineer.",
+      "Safeguarding enterprise telecom core migrations, scaling YAML data-driven UI automation, and building Python + AI-assisted QA tooling.",
+    url: "https://portofolio-maulana-habibie.vercel.app",
+    siteName: "Maulana Habibie — QA Engineering Portfolio",
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
   },
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('mh-portfolio-theme');
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -43,11 +74,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary selection:text-background">
-        {children}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

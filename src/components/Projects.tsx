@@ -1,257 +1,278 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
-    ExternalLink,
-    ShieldCheck,
-    Palette,
-    Cpu,
-    type LucideIcon,
+  CheckCircle2,
+  Cpu,
+  ExternalLink,
+  FileDown,
+  Maximize2,
+  ShieldCheck,
+  Workflow,
+  X,
 } from "lucide-react";
-
-function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
-    return (
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            {...props}
-        >
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-            <path d="M9 18c-4.51 2-5-2-7-2" />
-        </svg>
-    );
-}
-
-type ProjectCategory = "Quality Assurance" | "UI/UX Design" | "Data & Analitik";
-
-type Project = {
-    title: string;
-    category: ProjectCategory;
-    description: string;
-    metric: string;
-    tools: string[];
-    icon: LucideIcon;
-    links: { github?: string; demo?: string };
-    note?: string;
-};
-
-const categories: ("Semua" | ProjectCategory)[] = [
-    "Semua",
-    "Quality Assurance",
-    "UI/UX Design",
-    "Data & Analitik",
-];
-
-const categoryStyles: Record<ProjectCategory, string> = {
-    "Quality Assurance": "text-primary bg-primary/10 border-primary/20",
-    "UI/UX Design": "text-secondary bg-secondary/10 border-secondary/20",
-    "Data & Analitik": "text-accent bg-accent/10 border-accent/20",
-};
-
-const projects: Project[] = [
-    {
-        title: "Automation & Manual Testing — Portofolio Produk Telkomsel",
-        category: "Quality Assurance",
-        description:
-            "Merancang dan menjalankan strategi pengujian end-to-end untuk produk Telkomsel seperti Dunia Games, Telkomsel Portal, Elisa, My Ads, Fancy, Renata, dan FMC, mencakup UAT dan Regression Testing otomatis maupun manual.",
-        metric: "Meminimalisir cacat pasca-rilis secara signifikan dan menjaga stabilitas lingkungan produksi di setiap siklus sprint.",
-        tools: ["Katalon Studio", "Postman", "SQL", "Jira", "Agile & Waterfall"],
-        icon: ShieldCheck,
-        links: {},
-        note: "Proyek internal Telkom Sigma (rahasia klien)",
-    },
-    {
-        title: "UI Design & QA End-to-End — Portal TOSS Telkom University",
-        category: "Quality Assurance",
-        description:
-            "Mengelola siklus desain antarmuka sekaligus menyusun test case dan pengujian menyeluruh untuk portal layanan dokumen mahasiswa (Surat Keterangan Aktif, Perizinan TA/PA, Surat Kelakuan Baik).",
-        metric: "Memastikan stabilitas sistem sebelum rilis dan meningkatkan kepuasan pengguna terhadap antarmuka layanan.",
-        tools: ["Figma", "Test Case Design", "Functional Testing"],
-        icon: ShieldCheck,
-        links: {},
-        note: "Proyek internal Telkom University",
-    },
-    {
-        title: "Sales Performance Analytics — Produk Orbit",
-        category: "Data & Analitik",
-        description:
-            "Mengekstrak, membersihkan, dan memproses 10.000+ baris data penjualan mentah menggunakan SQL, lalu membangun visualisasi performa penjualan real-time untuk manajemen.",
-        metric: "Meningkatkan akurasi sales forecasting dan memetakan wilayah distribusi berperforma rendah pada dua proyek manufaktur.",
-        tools: ["SQL", "Power BI", "Tableau", "Excel"],
-        icon: Cpu,
-        links: {},
-        note: "Proyek internal (data rahasia perusahaan)",
-    },
-    {
-        title: "Redesign LMS & Dasbor Internal — Kelas Pintar",
-        category: "UI/UX Design",
-        description:
-            "Mendesain ulang fitur Learning Management System (seperti TANYA, SOAL, dan PTN) dan memperbarui dokumentasi PRD, serta membangun dasbor Dukungan Bisnis Internal dari awal hingga akhir.",
-        metric: "Riset dan pengujian berbasis data pada 8 proyek dalam 12 bulan berhasil menekan tingkat drop-off pengguna.",
-        tools: ["Figma", "User Research", "Usability Testing", "PRD"],
-        icon: Palette,
-        links: {},
-        note: "Proyek internal Kelas Pintar",
-    },
-    {
-        title: "Indonesia Brain — Mobile & Web App Design",
-        category: "UI/UX Design",
-        description:
-            "Merancang alur pengguna (user flow) strategis dan antarmuka high-fidelity lintas platform untuk aplikasi mobile dan website Indonesia Brain, mulai dari riset hingga usability testing.",
-        metric: "Meningkatkan efisiensi proses onboarding dan retensi pengguna sekaligus menjaga konsistensi identitas merek.",
-        tools: ["Figma", "User Flow", "Usability Testing"],
-        icon: Palette,
-        links: {},
-        note: "Freelance — PT Sagara Asia Teknologi",
-    },
-    {
-        title: "Finplan.id — Dashboard Perencanaan Keuangan",
-        category: "UI/UX Design",
-        description:
-            "Memimpin riset pengguna, wawancara, dan analisis kompetitor untuk merancang navigasi yang logis, lalu mengembangkan antarmuka responsif untuk dashboard perencanaan keuangan dan manajemen anggaran.",
-        metric: "Mempercepat proses onboarding dan meminimalisir pain points pengguna melalui usability testing.",
-        tools: ["Figma", "User Interview", "Wireframing"],
-        icon: Palette,
-        links: {},
-        note: "Freelance — Finplan.id",
-    },
-    {
-        title: "AEON Credit Service — iOS App Design",
-        category: "UI/UX Design",
-        description:
-            "Merancang antarmuka aplikasi iOS untuk AEON Credit Service, mencakup alur transaksi dan pengajuan kredit secara end-to-end, mulai dari riset kebutuhan pengguna, wireframing, hingga prototipe high-fidelity yang siap dikembangkan.",
-        metric: "Menghasilkan aplikasi mandiri bagi AEON Credit Service dengan pengalaman transaksi kredit yang lebih intuitif dan efisien.",
-        tools: ["Figma", "Miro", "Prototyping"],
-        icon: Palette,
-        links: {
-            demo: "https://www.figma.com/proto/P2paZHyR9KArRpk1YPh9qp/-AEON-Fast--Credit-Service?node-id=183-1992&p=f&t=240jFE5SGTkkJh8P-1&scaling=scale-down&content-scaling=fixed&page-id=36%3A2",
-        },
-        note: "Freelance — AEON Credit Service",
-    },
-];
+import { CASE_STUDIES, SECONDARY_FOUNDATIONS, type CaseStudy } from "@/data/profile";
 
 export default function Projects() {
-    const [activeCategory, setActiveCategory] = useState<"Semua" | ProjectCategory>("Semua");
+  const [lightbox, setLightbox] = useState<NonNullable<CaseStudy["diagram"]> | null>(null);
 
-    const filteredProjects =
-        activeCategory === "Semua"
-            ? projects
-            : projects.filter((project) => project.category === activeCategory);
+  return (
+    <section id="case-studies" className="py-20 sm:py-24 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        {/* Section Header */}
+        <div className="max-w-3xl mb-14 space-y-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Featured Engineering Case Studies
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+            Built for Scale, Audited for Zero Defects.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            NDA-safe technical breakdowns of custom QA tooling, deterministic-plus-LLM triage
+            pipelines, and enterprise UI automation frameworks shipped in production environments.
+          </p>
+        </div>
 
-    return (
-        <section id="projects" className="py-24 border-t border-border/40 relative overflow-hidden">
-            <div className="absolute top-[10%] right-[10%] w-[32vw] h-[32vw] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+        {/* 3 Flagship Case Studies */}
+        <div className="space-y-10">
+          {CASE_STUDIES.map((cs, index) => (
+            <article
+              key={cs.id}
+              className="rounded-3xl bg-surface border border-border overflow-hidden shadow-lg"
+            >
+              {/* Card Top Bar */}
+              <div className="px-6 sm:px-8 py-5 border-b border-border bg-surface-elevated/50 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-primary/12 text-primary border border-primary/25">
+                    CASE 0{index + 1}
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">{cs.tag}</span>
+                </div>
+                <span className="font-mono text-xs text-subtle-foreground">{cs.role}</span>
+              </div>
 
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-12 animate-fade-in-up">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-                        Proyek <span className="gradient-text">Pilihan</span>
-                    </h2>
-                    <div className="w-16 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                        Kumpulan pengalaman kerja nyata saya dalam menjaga kualitas sistem (QA), merancang
-                        antarmuka pengguna (UI/UX), dan mengolah data untuk pengambilan keputusan bisnis.
+              <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Text Breakdown Column */}
+                <div className={cs.diagram ? "lg:col-span-7 space-y-6" : "lg:col-span-12 space-y-6"}>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                      {cs.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      {cs.subtitle}
                     </p>
-                </div>
+                  </div>
 
-                {/* Filter Tabs */}
-                <div className="flex flex-wrap items-center justify-center gap-3 mb-14 animate-fade-in-up">
-                    {categories.map((cat) => (
-                        <button
-                            key={cat}
-                            onClick={() => setActiveCategory(cat)}
-                            className={`px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-300 ${activeCategory === cat
-                                ? "bg-gradient-to-r from-primary to-secondary text-background border-transparent shadow-lg shadow-primary/10 scale-105"
-                                : "bg-muted text-muted-foreground border-border/60 hover:text-foreground hover:bg-muted/80"
-                                }`}
+                  {/* Challenge */}
+                  <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-1.5">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-amber">
+                      01 · Challenge
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{cs.challenge}</p>
+                  </div>
+
+                  {/* Architecture & Execution */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-2.5">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-primary flex items-center gap-1.5">
+                        <Workflow className="w-3.5 h-3.5" />
+                        <span>02 · Architecture</span>
+                      </p>
+                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {cs.architecture.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-primary font-mono mt-0.5">→</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-2xl bg-background/70 border border-border p-5 space-y-2.5">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-violet flex items-center gap-1.5">
+                        <Cpu className="w-3.5 h-3.5" />
+                        <span>03 · Execution</span>
+                      </p>
+                      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {cs.execution.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-violet font-mono mt-0.5">→</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Impact */}
+                  <div className="rounded-2xl bg-emerald/8 border border-emerald/25 p-5 space-y-2.5">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-emerald flex items-center gap-1.5">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>04 · Measurable Impact</span>
+                    </p>
+                    <ul className="space-y-2 text-xs sm:text-sm text-foreground leading-relaxed">
+                      {cs.impact.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Stack + Optional Resource CTA */}
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <div className="flex flex-wrap gap-2">
+                      {cs.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-xs px-2.5 py-1 rounded-md bg-background border border-border text-muted-foreground"
                         >
-                            {cat}
-                        </button>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {cs.ctaResource ? (
+                      <a
+                        href={cs.ctaResource.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary/12 text-primary border border-primary/30 hover:bg-primary/20 transition-colors"
+                      >
+                        <FileDown className="w-4 h-4" />
+                        <span>{cs.ctaResource.label}</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Embedded Sanitized Architecture Diagram Column */}
+                {cs.diagram ? (
+                  <div className="lg:col-span-5 space-y-3">
+                    <button
+                      type="button"
+                      onClick={() => setLightbox(cs.diagram ?? null)}
+                      className="group relative block w-full rounded-2xl overflow-hidden border border-border-strong bg-[#0B1120] text-left focus-visible:ring-2 focus-visible:ring-primary cursor-zoom-in"
+                      aria-label={`Zoom architecture diagram: ${cs.title}`}
+                    >
+                      <Image
+                        src={cs.diagram.src}
+                        alt={cs.diagram.alt}
+                        width={cs.diagram.width}
+                        height={cs.diagram.height}
+                        className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        loading="eager"
+                      />
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B1120]/85 border border-slate-700 text-[11px] font-mono text-slate-200 backdrop-blur-sm">
+                        <Maximize2 className="w-3 h-3 text-sky-400" />
+                        <span>Inspect Diagram</span>
+                      </span>
+                    </button>
+                    <p className="text-xs text-subtle-foreground leading-relaxed px-1">
+                      {cs.diagram.caption}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Additional Quality Engineering & AI Foundations */}
+        <div className="mt-14 space-y-6">
+          <div className="flex items-center justify-between gap-4">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+              Additional QA &amp; Engineering Highlights
+            </h3>
+            <span className="font-mono text-xs text-subtle-foreground hidden sm:inline">
+              NDA-Safe Summaries
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {SECONDARY_FOUNDATIONS.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-surface border border-border p-6 flex flex-col justify-between gap-5 hover:border-border-strong transition-colors"
+              >
+                <div className="space-y-3">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
+                    {item.category}
+                  </span>
+                  <h4 className="font-display text-lg font-bold text-foreground leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.summary}</p>
+                </div>
+
+                <div className="space-y-3 pt-3 border-t border-border">
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="font-mono text-[11px] px-2 py-0.5 rounded bg-background border border-border text-subtle-foreground"
+                      >
+                        {t}
+                      </span>
                     ))}
+                  </div>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                    >
+                      <span>View GitHub Profile</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : null}
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-                {/* Project Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-                    {filteredProjects.map((project) => {
-                        const Icon = project.icon;
-
-                        return (
-                            <div
-                                key={project.title}
-                                className="glass rounded-2xl border border-border/40 hover:border-primary/20 transition-all duration-300 hover:-translate-y-1.5 flex flex-col overflow-hidden animate-fade-in-up"
-                            >
-                                <div className="p-6 pb-4 flex items-center gap-3">
-                                    <div
-                                        className={`w-11 h-11 rounded-xl flex items-center justify-center border shrink-0 ${categoryStyles[project.category]}`}
-                                    >
-                                        <Icon className="w-5 h-5" />
-                                    </div>
-                                    <span className="text-xs font-bold text-muted-foreground">{project.category}</span>
-                                </div>
-
-                                <div className="px-6 flex-grow flex flex-col">
-                                    <h3 className="text-lg font-bold text-foreground mb-2">{project.title}</h3>
-                                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
-                                        {project.description}
-                                    </p>
-
-                                    <div className="bg-muted/40 border border-border/30 rounded-xl p-3.5 mb-4">
-                                        <span className="text-[10px] font-bold tracking-wider text-primary uppercase block mb-1">
-                                            Dampak / Hasil
-                                        </span>
-                                        <p className="text-xs text-foreground font-medium leading-normal">{project.metric}</p>
-                                    </div>
-
-                                    <div className="flex flex-wrap gap-1.5 mb-6">
-                                        {project.tools.map((tool) => (
-                                            <span
-                                                key={tool}
-                                                className="text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-md bg-muted text-foreground/80 border border-border/30"
-                                            >
-                                                {tool}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="px-6 pb-6 pt-4 border-t border-border/20 flex items-center gap-4 mt-auto">
-                                    {project.links.github && (
-                                        <a
-                                            href={project.links.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-colors"
-                                        >
-                                            <GithubIcon className="w-4 h-4" />
-                                            <span>Repositori</span>
-                                        </a>
-                                    )}
-                                    {project.links.demo && (
-                                        <a
-                                            href={project.links.demo}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark transition-colors ml-auto"
-                                        >
-                                            <ExternalLink className="w-4 h-4" />
-                                            <span>Selengkapnya</span>
-                                        </a>
-                                    )}
-                                    {!project.links.github && !project.links.demo && project.note && (
-                                        <span className="text-[11px] italic text-muted-foreground/70">
-                                            {project.note}
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
+      {/* Lightbox Modal for Full-Resolution Diagram Inspection */}
+      {lightbox ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.alt}
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl w-full bg-[#0B1120] border border-slate-700 rounded-2xl overflow-hidden shadow-2xl my-auto"
+          >
+            <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-4">
+              <p className="text-xs font-mono text-slate-300 truncate">{lightbox.caption}</p>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                className="p-1.5 rounded-lg bg-slate-800 text-slate-200 hover:text-white shrink-0 cursor-pointer"
+                aria-label="Close diagram preview"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-        </section>
-    );
+            <div className="max-h-[82vh] overflow-y-auto">
+              <Image
+                src={lightbox.src}
+                alt={lightbox.alt}
+                width={lightbox.width}
+                height={lightbox.height}
+                className="w-full h-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
 }

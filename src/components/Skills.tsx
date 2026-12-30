@@ -1,99 +1,93 @@
-"use client";
+import { Code2, Cpu, ShieldCheck } from "lucide-react";
+import { SKILL_GROUPS, type SkillGroup } from "@/data/profile";
 
-import { CheckCircle2, ShieldCheck, Palette, Cpu } from "lucide-react";
+const iconMap: Record<SkillGroup["accent"], typeof ShieldCheck> = {
+  cyan: ShieldCheck,
+  emerald: Code2,
+  violet: Cpu,
+};
 
-const skillCategories = [
-    {
-        title: "Testing & Automation",
-        icon: ShieldCheck,
-        color: "text-primary bg-primary/10 border-primary/20",
-        skills: [
-            { name: "Katalon Studio", desc: "Membangun skrip automation testing untuk pengujian fungsional dan regresi." },
-            { name: "Postman", desc: "Pengujian API manual dan validasi integrasi data front end-ke-backend." },
-            { name: "UAT & Regression Testing", desc: "Menjaga stabilitas sistem dan mencegah cacat pasca-rilis fitur baru." },
-            { name: "End-to-End Testing", desc: "UI Functional Testing hingga validasi database menggunakan SQL." },
-            { name: "Jira", desc: "Manajemen tugas dan pelaporan bug di setiap siklus sprint." },
-            { name: "Agile & Waterfall", desc: "Mengelola aktivitas QA lintas metodologi pengembangan." },
-        ],
-    },
-    {
-        title: "Data & Pemrograman",
-        icon: Cpu,
-        color: "text-accent bg-accent/10 border-accent/20",
-        skills: [
-            { name: "SQL", desc: "Ekstraksi, pembersihan, dan validasi data untuk kebutuhan pengujian & analisis." },
-            { name: "Python & Groovy", desc: "Skrip penunjang automasi pengujian dan pengolahan data." },
-            { name: "Power BI & Tableau", desc: "Visualisasi data performa penjualan secara interaktif dan real-time." },
-            { name: "JavaScript & React", desc: "Pengembangan front-end dan logika antarmuka interaktif." },
-            { name: "Tailwind CSS", desc: "Penyusunan tampilan web responsif berbasis desain sistem." },
-            { name: "Git & GitHub", desc: "Kontrol versi kode dan kolaborasi dalam repositori tim." },
-        ],
-    },
-    {
-        title: "Desain & Metodologi",
-        icon: Palette,
-        color: "text-secondary bg-secondary/10 border-secondary/20",
-        skills: [
-            { name: "Figma", desc: "Merancang desain antarmuka (UI) high-fidelity lintas platform." },
-            { name: "UI/UX Research", desc: "Riset pengguna, wawancara, dan analisis kompetitor." },
-            { name: "Usability Testing", desc: "Mengumpulkan insight praktis untuk perbaikan desain secara iteratif." },
-            { name: "Agile (Scrum)", desc: "Berkolaborasi lintas divisi dalam siklus sprint yang dinamis." },
-            { name: "Waterfall", desc: "Menerapkan fase pengujian dan desain terstruktur pada proyek konvensional." },
-            { name: "Berpikir Analitis", desc: "Memecahkan masalah sistem kompleks dan merumuskan strategi pengujian." },
-        ],
-    },
-];
+const styleMap: Record<
+  SkillGroup["accent"],
+  { iconBox: string; dot: string; borderTop: string }
+> = {
+  cyan: {
+    iconBox: "text-primary bg-primary/12 border-primary/25",
+    dot: "bg-primary",
+    borderTop: "border-t-primary",
+  },
+  emerald: {
+    iconBox: "text-emerald bg-emerald/12 border-emerald/25",
+    dot: "bg-emerald",
+    borderTop: "border-t-emerald",
+  },
+  violet: {
+    iconBox: "text-violet bg-violet/12 border-violet/25",
+    dot: "bg-violet",
+    borderTop: "border-t-violet",
+  },
+};
 
 export default function Skills() {
-    return (
-        <section id="skills" className="py-24 border-t border-border/40 relative overflow-hidden">
-            <div className="absolute bottom-[10%] left-[5%] w-[30vw] h-[30vw] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
+  return (
+    <section id="skills" className="py-20 sm:py-24 border-t border-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="max-w-3xl mb-14 space-y-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Technical Stack
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
+            Tools &amp; Engineering Capabilities.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Core automation frameworks, scripting languages, enterprise testing practices, and
+            data/UX tools applied in production delivery.
+          </p>
+        </div>
 
-            <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
-                    <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-                        Keahlian & <span className="gradient-text">Teknologi</span>
-                    </h2>
-                    <div className="w-16 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6" />
-                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-                        Kombinasi keahlian teknis, alat, dan metodologi yang saya gunakan untuk menguji dan
-                        mendesain produk digital berkualitas tinggi.
-                    </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SKILL_GROUPS.map((group) => {
+            const Icon = iconMap[group.accent];
+            const styles = styleMap[group.accent];
+
+            return (
+              <div
+                key={group.title}
+                className={`rounded-2xl bg-surface border border-border border-t-4 ${styles.borderTop} p-6 sm:p-7 flex flex-col gap-5`}
+              >
+                <div className="flex items-start gap-3.5">
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${styles.iconBox}`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-foreground leading-snug">
+                      {group.title}
+                    </h3>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-                    {skillCategories.map((category) => {
-                        const Icon = category.icon;
-                        return (
-                            <div
-                                key={category.title}
-                                className="glass p-8 rounded-2xl border border-border/40 hover:border-primary/20 transition-all hover:-translate-y-1.5 duration-300 flex flex-col animate-fade-in-up"
-                            >
-                                <div className="flex items-center gap-4 mb-6">
-                                    <div
-                                        className={`w-12 h-12 rounded-xl flex items-center justify-center border ${category.color}`}
-                                    >
-                                        <Icon className="w-6 h-6" />
-                                    </div>
-                                    <h3 className="text-lg sm:text-xl font-bold text-foreground">{category.title}</h3>
-                                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {group.description}
+                </p>
 
-                                <ul className="space-y-5 flex-grow">
-                                    {category.skills.map((skill) => (
-                                        <li key={skill.name} className="flex items-start gap-3">
-                                            <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                                            <div>
-                                                <h4 className="text-sm font-bold text-foreground">{skill.name}</h4>
-                                                <p className="text-xs text-muted-foreground mt-0.5">{skill.desc}</p>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-        </section>
-    );
+                <ul className="space-y-2.5 pt-2 border-t border-border">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-sm text-foreground font-medium"
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${styles.dot}`} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
