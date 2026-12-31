@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maulana Habibie — QA Automation & API Test Engineer Portfolio
 
-## Getting Started
+Personal engineering portfolio and ATS-ready bilingual CV for **Maulana Habibie** — Quality Assurance & Test Automation Engineer (`UI Automation · REST API · Microservices · AI QA Tooling`).
 
-First, run the development server:
+- **Live Portfolio (EN / ID):** https://portofolio-maulana-habibie.vercel.app
+- **Print-Ready A4 CV (`/cv`):** https://portofolio-maulana-habibie.vercel.app/cv
+- **LinkedIn:** https://www.linkedin.com/in/maulabib
+- **Contact:** maulanahabibie012@gmail.com
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Key Features
+
+- **Bilingual Switcher (`EN | ID`):** Instant client-side language toggle persisted in `localStorage` and shareable via `?lang=id` or `?lang=en`, synchronized across both `/` and `/cv`.
+- **NDA-Safe Engineering Case Studies:** Structured `Challenge → Architecture → Execution → Impact` breakdowns with interactive full-resolution diagram lightbox inspection:
+  1. **Custom 3-System Python Validator & Evidence Engine** (~2,800+ LOC local web UI)
+  2. **Deterministic Code + LLM API Defect Triage Pipeline** (zero-hallucination structured triage)
+  3. **Enterprise UI Automation Suite & 5-Module QA Curriculum** (39 YAML data-driven scenarios, 44 reusable Groovy steps, 83 dynamic locators)
+- **Print-Ready A4 `/cv` Route + Dual PDF Downloads:** Dedicated `@media print` layout exporting cleanly to 2 A4 pages in both English (`/CV_Maulana_Habibie.pdf`) and Bahasa Indonesia (`/CV_Maulana_Habibie_ID.pdf`).
+- **Dark & Light Themes:** Calm dark-slate default (`#0B1120`) with high-contrast light mode toggle and anti-FOUC initialization.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Framework** | Next.js 16 (App Router, Static Prerendering), React 19, TypeScript 5 |
+| **Styling & Typography** | Tailwind CSS v4, Plus Jakarta Sans, Inter, JetBrains Mono, Lucide React |
+| **Deployment & QA** | Vercel (GitHub auto-deploy), Playwright visual/layout/print-PDF verification |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── layout.tsx          # Fonts, metadata, anti-FOUC theme & locale init
+│   ├── page.tsx            # Main portfolio landing page
+│   ├── globals.css         # Dark/light tokens & @media print A4 stylesheet
+│   └── cv/page.tsx         # Dedicated /cv print-ready route
+├── components/
+│   ├── LanguageProvider.tsx / LanguageToggle.tsx
+│   ├── ThemeProvider.tsx
+│   ├── Navbar.tsx, Hero.tsx, Projects.tsx, Experience.tsx, Skills.tsx
+│   ├── Credentials.tsx, About.tsx, Contact.tsx, Footer.tsx
+│   └── CvDocument.tsx
+└── data/
+    ├── profile.ts          # Strongly-typed English content & SiteContent schema
+    └── profile.id.ts       # Complete Bahasa Indonesia translation
+public/
+├── diagrams/               # Sanitized PNG architecture diagrams
+├── assets/                 # 7-slide QA Automation Cheat Sheet PDF
+├── CV_Maulana_Habibie.pdf
+└── CV_Maulana_Habibie_ID.pdf
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000 (or http://localhost:3000/cv for the A4 CV view).
 
-To learn more about Next.js, take a look at the following resources:
+### Verification Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
