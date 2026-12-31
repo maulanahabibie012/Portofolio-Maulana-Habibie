@@ -441,7 +441,7 @@ export const EN_CONTENT: SiteContent = {
         {
           label: "Languages:",
           value:
-            "Indonesian (Native), English (Working Proficiency — Technical Documentation & Written Communication).",
+            "Indonesian (Native), English (Limited Working Proficiency — Reading, Technical Documentation & Written Communication).",
         },
       ],
     },

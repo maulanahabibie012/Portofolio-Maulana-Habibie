@@ -197,7 +197,7 @@ export const ID_CONTENT: SiteContent = {
         {
           label: "Bahasa:",
           value:
-            "Bahasa Indonesia (Aktif/Penutur Asli), Bahasa Inggris (Working Proficiency — Dokumentasi Teknis & Komunikasi Tertulis).",
+            "Bahasa Indonesia (Aktif/Penutur Asli), Bahasa Inggris (Pasif & Tertulis — Dokumentasi Teknis, Spesifikasi Pengujian & Komunikasi Tertulis).",
         },
       ],
     },
